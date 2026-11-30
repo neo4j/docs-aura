@@ -61,6 +61,17 @@ Aura Agent requires Generative AI assistance to be enabled, if it is disabled, A
 Aura Agent makes use of third-party AI models for planning, reasoning, retrieval, and explainability purposes as outlined in link:{neo4j-docs-base-uri}/reference/license/agent-ai-model/[License and disclaimers -> How Aura Agent uses AI models].
 See xref:aura-agent.adoc[Aura Agent] for more information about agents.
 
+When Aura Agent is enabled, organization admins can use *Enable chat history across projects* to control whether Aura Agent saves users' conversations in their browsers.
+See xref:aura-agent.adoc#chat-history[Chat history] for how chat history works for users.
+
+[WARNING]
+====
+Turning off chat history stops new conversations from being saved and deletes saved chats from users' browsers.
+This cannot be undone.
+Each browser deletes its chats the next time it picks up the change, so the deletion is not immediate.
+Turning off Aura Agent also deletes saved chats.
+====
+
 
 // TO-DO: When section exists for Import GenAI feature, add link to it.
 

@@ -64,7 +64,8 @@ Keep in mind that currently the agent only supports *read only* queries against 
 
 Once you are satisfied with your agent, use *Create agent* to persist it.
 
-Note also that the conversation history is not currently stored anywhere.
+Note also that conversations you have with the agent while you are creating it are not saved.
+Conversations with a saved agent are stored in your browser, see xref:aura-agent.adoc#chat-history[Chat history].
 
 === Create with AI
 
@@ -236,6 +237,31 @@ This way, the reasoning is transparent and if your agent is not acting to your e
 
 Save your agent once you are happy with it.
 A saved agent can then be used internally, i.e. by other users in your Aura project, but only project admins can create, edit, or delete agents.
+
+[[chat-history]]
+== Chat history
+
+Aura Agent saves your conversations with a saved agent so you can come back to them.
+Your chats appear in the *Chats* panel in the agent gallery, grouped by date, with pinned chats at the top.
+
+Chat history is stored in your browser only.
+It is not available in another browser or on another device, and clearing your browser data removes it.
+A chat is removed automatically if it has not had a new message or been renamed for 30 days.
+
+From a chat's menu you can:
+
+* *Pin chat* or *Unpin chat* to keep the chat at the top of the list.
+Pinning does not stop the chat from being removed after 30 days of inactivity.
+* *Rename* the chat.
+* *Delete* the chat.
+This cannot be undone.
+
+You can also filter the list by agent.
+
+Organization admins can turn chat history off for the whole organization.
+When chat history is off, you see *Chat history off* instead of your chats, and new conversations are not saved.
+Saved chats are deleted from your browser.
+See xref:visual-tour/index.adoc#org-settings[Organization settings] for more information.
 
 [[agent-evaluation]]
 == Agent evaluation
