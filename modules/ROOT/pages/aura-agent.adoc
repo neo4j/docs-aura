@@ -247,18 +247,20 @@ Your chats appear in the *Chats* panel in the agent gallery, grouped by date, wi
 Chat history is stored in your browser only.
 It is not available in another browser or on another device, and clearing your browser data removes it.
 A chat is removed automatically if it has not had a new message or been renamed for 30 days.
+The check runs when you load the console, so an inactive chat is removed the next time you open it, not at the 30-day mark.
 
 From a chat's menu you can:
 
 * *Pin chat* or *Unpin chat* to keep the chat at the top of the list.
-Pinning does not stop the chat from being removed after 30 days of inactivity.
+Pinning or unpinning does not count as activity, and pinned chats are still removed after 30 days of inactivity.
 * *Rename* the chat.
+Renaming counts as activity and restarts the 30-day period.
 * *Delete* the chat.
 This cannot be undone.
 
 You can also filter the list by agent.
 
-Organization admins can turn chat history off for the whole organization.
+Organization Owners and Admins can turn chat history off for the whole organization.
 When chat history is off, you see *Chat history off* instead of your chats, and new conversations are not saved.
 Saved chats are deleted from your browser.
 See xref:visual-tour/index.adoc#org-settings[Organization settings] for more information.
