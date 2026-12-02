@@ -34,7 +34,7 @@ If you are streaming local files, you can also upload a model, with or without d
 But if you want full control of how your data is modeled, you can create the model manually.
 
 The data model panel is located in the center of the screen.
-You find all the tools you need to both create a model manually as well as edit a generated model, in the toolbar on the bottom, as described in xref:import/visual-tour.adoc#toolbar[Visual tour].
+You find all the tools you need to both create a model manually as well as edit a generated model, in the toolbar on the bottom, as described in xref:import/visual-tour.adoc#_toolbar[Visual tour].
 
 [.shadow]
 image::import-toolbar.png[]
@@ -47,32 +47,39 @@ See the section on xref:import/mapping.adoc[Mapping] for more information.
 
 == Create a node
 
-To create a node, click the _Add Node_ button.
-The button is located in the top left corner of the data model panel.
+To create a node, use the _Add Node_ button to the left on the toolbar.
 As mentioned previously, the node needs a label and one or more properties.
 The label can be typed directly on the node or in the _Label_ field in the details panel, to the right of the model panel.
 The conventional way of labeling is to use CamelCase, see link:https://neo4j.com/docs/cypher-manual/current/syntax/naming/#_recommendations[Cypher Manual -> Recommendations] for more information on labeling.
 
-In addition to a label, the node needs to be mapped to a file, which is done in the field _File_, below the lable field, in the details panel.
+In addition to a label, the node needs to be mapped to a file, which is done in the *Properties* tab, below the label field, in the details panel.
+Use *Map from table* to select from the properties available in the selected source file.
+You need to select at least *one* property, so it can serve as the *node ID*.
+
 The mapping is not necessary to create the node, nor is adding properties, but both need to be done before the import can be run.
 See xref:import/mapping.adoc[Mapping] for more information on mapping.
 
 == Create a relationship
 
 To create a relationship, it is necessary to have at least one node already.
-If you hover over a selected node, a grey circle with a green plus sign appear on top of the blue cirlce.
+Either use the button in the toolbar, to the right of the *Create a node* button.
+You need to select at least one node.
+Hint: use the *Box select* tool in the toolbar to select two nodes.
+
+Or you can hover over a selected node, and a grey circle with a green plus sign appear on top of the blue circle.
 
 [.shadow]
 image::node-relationship.png[]
 
 The plus sign can be dragged to an empty space on the canvas and once released, a new node is created with a relationship to the first node.
 However, if you already have two nodes, you can just drag the plus sign from one node to the other and a relationship is created.
+You can also drag the relationship back to the start node to create a relationship between two nodes with the same label.
 
 You can type directly on a selected relationship to specify the relationship type.
 This can be done in the details panel as well.
 The casing convention for relationship types is upper-case SNAKE_CASE, see link:https://neo4j.com/docs/cypher-manual/current/syntax/naming/#_recommendations[Cypher Manual -> Recommendations] for more information.
 
-The relationship needs to be mapped to a file and have at least one property, but again, this is not necessary to create the relationship.
+The relationship needs to be mapped to a file and map to the node IDs on the nodes it connects, but again, this is not necessary to create the relationship.
 The section on xref:import/mapping.adoc[Mapping] covers this.
 
 A relationship always has a direction, and if needed, you can reverse the direction in your model with a button, as shown below.

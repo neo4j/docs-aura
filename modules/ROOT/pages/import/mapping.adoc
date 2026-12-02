@@ -19,14 +19,14 @@ Affected elements already imported are updated and **not** duplicated.
 
 == Nodes
 
-To map a node to a file/table, the node needs to have a label, which you can type directly on the node or in the mapping details panel.
+To map a node to a file/table, the *node* needs to have a *label*, which you can type directly on the node or in the mapping details panel.
 After naming the label, you can select the file/table to map to the node.
 If you are streaming local files, you can add the file at any time before running the import, but it is convenient to do it at this stage.
 
 [.shadow]
 image::node-mapping.png[width=400]
 
-Additionally, the node needs to have at least one property and an ID.
+Additionally, the node needs to have at least one property to be used as the node ID.
 
 The properties are key-value pairs that describe the node.
 
@@ -40,9 +40,7 @@ Import derives the properties from the columns in the file and guesses the data 
 With this option, you can select which properties to use.
 Once selected, you can rename the properties, change the data type, if needed, and select which property should serve as the node ID.
 
-If there is only one property, it is selected automatically.
-Otherwise you have to manually select which property to use.
-Every node _needs_ to have an ID in order to complete the mapping.
+You *must* select a property to serve as node ID or else the mapping is incomplete and you cannot run the import.
 
 [.shadow]
 image::node-id.png[width=400]
@@ -50,13 +48,14 @@ image::node-id.png[width=400]
 [[mapping-relationships]]
 == Relationships
 
-Much like how a node needs to have a label, a relationship needs to have a type.
+Much like how a node needs to have a label, a *relationship* needs to have a *type*.
 This can be typed directly on the relationship or in the details panel.
-The file to map the relationship to is selected in the same way as for nodes. Depending on your data, this file could be:
+The file to map the relationship to is selected in the same way as for nodes.
+Depending on your data, this file could be:
 
 * The same file as used for the nodes at both ends of the relationship.
 In this case, Import automatically maps the file and appropriate columns.
-It is easy for it to indentify the file columns to use in the _From_ and _To_ mapping, as they have already been mapped as ID properties to the nodes at each end.
+It is easy for it to identify the file columns to use in the _From_ and _To_ mapping, as they have already been mapped as ID properties to the nodes at each end.
 
 * A file that is used to define the node at only one end of the relationship, but also contains a column that contains the ID of the other node.
 In this case, you need to manually select the file and specify the _From_ and _To_ mapping manually.
@@ -92,7 +91,7 @@ Every row in the mapped file that has such a value end up being connected to the
 To avoid this, you can specify strings that should cause Import to exclude the rows they appear in.
 By default, Import excludes any rows where the value of the node ID column is empty.
 
-The node exclude list is available from the more menu (`...`) in the data model panel, under _Settings_.
+The node exclude list is available from the more menu *[...]* in the top right corner, under *Settings*.
 
 [.shadow]
 image::node-exclude.png[width=400]
@@ -104,15 +103,15 @@ If you try, Import sends an error message and highlights which element(s) in the
 
 For nodes, the following information is required:
 
-* Label - to identify the type of a node
-* File - the source file for the node from which the properties are derived
-* Properties - at least one property needs to be selected and if more than one, one needs to be selected as the node ID
+* *Label* - to identify the type of a node
+* *File* - the source file for the node from which the properties are derived
+* *Properties* - at least one property needs to be selected and if more than one, one needs to be selected as the node ID.
 
 For relationships:
 
-* Type - a name that describes the relationship it represents
-* File - the source file that contains information on which nodes are connected by the relationship
-* Node ID mapping - which nodes in the model are connected by the relationship; their labels, IDs and ID columns.
+* *Type* - a name that describes the relationship it represents
+* *File* - the source file that contains information on which nodes are connected by the relationship
+* *Node ID mapping* - which nodes in the model are connected by the relationship; their labels, IDs and ID columns.
 
 If the mapping is not complete, you can run a preview of the import, but it does not contain incompletely mapped elements.
 

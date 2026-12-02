@@ -38,6 +38,7 @@ image::import-options.png[width=600]
 
 Verify that the data source is correct, then you need to select which Aura instance to import to.
 If your instance contains xref:managing-instances/multiple-databases.adoc[multiple databases], you are prompted to select a target database before running the import.
+If your instance is an *Aura Free*, you are prompted to enter your database credentials.
 
 Depending on your data source, you have two options for import:
 
@@ -45,6 +46,7 @@ Depending on your data source, you have two options for import:
 * *Online import*
 
 Only *AWS S3*, *Azure Blob Storage and Data Lake Storage*, and *Google Cloud Storage* buckets using a non-public authentication method are supported for bulk import.
+Also, bulk import is *not* supported for Aura Free instances.
 
 [IMPORTANT]
 ====
