@@ -45,11 +45,14 @@ The most efficient way to create your model is to complete the mapping of each e
 Being familiar with your files is essential to creating a good model.
 See the section on xref:import/mapping.adoc[Mapping] for more information.
 
+If you opt to generate a model, the workflow is useful to verify that everything is labeled, connected, and mapped the correct way.
+
+
 == Create a node
 
-To create a node, use the _Add Node_ button to the left on the toolbar.
+To create a node, use the *Add Node* button to the left on the toolbar.
 As mentioned previously, the node needs a label and one or more properties.
-The label can be typed directly on the node or in the _Label_ field in the details panel, to the right of the model panel.
+The label can be typed directly on the node or in the *Label* field in the details panel, to the right of the model panel.
 The conventional way of labeling is to use CamelCase, see link:https://neo4j.com/docs/cypher-manual/current/syntax/naming/#_recommendations[Cypher Manual -> Recommendations] for more information on labeling.
 
 In addition to a label, the node needs to be mapped to a file, which is done in the *Properties* tab, below the label field, in the details panel.
