@@ -6,7 +6,7 @@ It defines how the data is organized and is the key to create a graph from your 
 The data model is what you map your tables or files to.
 It consists of nodes and relationships.
 Nodes need to have a *label* and one or more *properties*.
-Relationships need to have a *type* and one or more *properties*.
+Relationships need to have a *type* and need to contain the *properties* used as node IDs for the nodes it is connecting.
 
 You can add a new model and see your available models (if you have any) in the *Graph models* tab.
 If you add a new model, you can either either *Connect to a data source* to select a source from your list (see xref:import/file-provision.adoc[] for information about data sources), or you can drag and drop (or browse for) local flat files.
