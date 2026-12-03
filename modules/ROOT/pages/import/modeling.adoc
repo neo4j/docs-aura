@@ -1,15 +1,15 @@
 :description: This section introduces data modeling.
-= Data modeling
+= Model data
 
 The data model is the is the blueprint for the database.
 It defines how the data is organized and is the key to create a graph from your data.
 The data model is what you map your tables or files to.
 It consists of nodes and relationships.
-Nodes need to have a _label_ and one or more _properties_.
-Relationships need to have a _type_ and one or more _properties_.
+Nodes need to have a *label* and one or more *properties*.
+Relationships need to have a *type* and need to contain the *properties* used as node IDs for the nodes it is connecting.
 
 You can add a new model and see your available models (if you have any) in the *Graph models* tab.
-If you add a new model, you can either either *Connect to a data source* to select a source from your list (see xref:import/file-provision.adoc[] for information about data sources), or you can drag and drop (or browse for) local flat files.
+If you add a new model, you can either *Connect to a data source* to select a source from your list (see xref:import/file-provision.adoc[] for information about data sources), or you can drag and drop (or browse for) local flat files.
 
 Once you have defined your data source, you can choose to create a model from the data, in which case you are taken to the *data model panel*.
 At this point, a *model ID* is generated and appended to the URL.
@@ -27,53 +27,63 @@ This option uses primary and foreign key constraints to equate tables to nodes a
 
 * *Generate with AI* - if you have enabled *Generative AI assistance* (in the xref:visual-tour/index.adoc#org-settings[Organization settings]), your model and mapping is automatically defined using AI on available metadata in your data source, to give you a more complete model.
 This option takes a similar approach as *Generate from schema*, but when no constraint information exists in the source, it attempts to infer it with GenAI by identifying likely primary and foreign key constraints.
-This is better suited for data coming from relational sources. 
+This is better suited for data coming from relational sources.
 It is less suitable for data that is already in node/relationship structure, or for extracting graph structure from single files.
 
 If you are streaming local files, you can also upload a model, with or without data, in a _.json_ format via the [*...*] more menu.
 But if you want full control of how your data is modeled, you can create the model manually.
 
 The data model panel is located in the center of the screen.
-It has buttons for collapsing the files panel, adding a node, discarding elements, previewing, running an import, and a more options button.
+You find all the tools you need to both create a model manually as well as edit a generated model, in the toolbar on the bottom, as described in xref:import/visual-tour.adoc#_toolbar[Visual tour].
 
 [.shadow]
-image::model-panel.png[]
+image::import-toolbar.png[]
 
 == Workflow
 
 The most efficient way to create your model is to complete the mapping of each element, ie. select source file, IDs, and properties, before moving on to the next element.
 Being familiar with your files is essential to creating a good model.
-See the section on xref:import/mapping.adoc[Mapping] for more information.
+See the section on xref:import/mapping.adoc[Map data] for more information.
+
+If you opt to generate a model, the workflow is useful to verify that everything is labeled, connected, and mapped the correct way.
+
 
 == Create a node
 
-To create a node, click the _Add Node_ button.
-The button is located in the top left corner of the data model panel.
+To create a node, use the *Add Node* button to the left on the toolbar.
 As mentioned previously, the node needs a label and one or more properties.
-The label can be typed directly on the node or in the _Label_ field in the details panel, to the right of the model panel.
+The label can be typed directly on the node or in the *Label* field in the details panel, to the right of the model panel.
 The conventional way of labeling is to use CamelCase, see link:https://neo4j.com/docs/cypher-manual/current/syntax/naming/#_recommendations[Cypher Manual -> Recommendations] for more information on labeling.
 
-In addition to a label, the node needs to be mapped to a file, which is done in the field _File_, below the lable field, in the details panel.
+In addition to a label, the node needs to be mapped to a file, which is done in the *Properties* tab, below the label field, in the details panel.
+Use *Map from table* to select from the properties available in the selected source file.
+You need to select at least *one* property, so it can serve as the *node ID*.
+
 The mapping is not necessary to create the node, nor is adding properties, but both need to be done before the import can be run.
-See xref:import/mapping.adoc[Mapping] for more information on mapping.
+See xref:import/mapping.adoc[Map data] for more information on mapping.
 
 == Create a relationship
 
 To create a relationship, it is necessary to have at least one node already.
-If you hover over a selected node, a grey circle with a green plus sign appear on top of the blue cirlce.
+Either use the button in the toolbar, to the right of the *Create a node* button.
+You need to select at least one node.
+Hint: use the *Box select* tool in the toolbar to select two nodes.
+
+Or you can hover over a selected node, and a grey circle with a green plus sign appear on top of the blue circle.
 
 [.shadow]
 image::node-relationship.png[]
 
 The plus sign can be dragged to an empty space on the canvas and once released, a new node is created with a relationship to the first node.
 However, if you already have two nodes, you can just drag the plus sign from one node to the other and a relationship is created.
+You can also drag the relationship back to the start node to create a relationship between two nodes with the same label.
 
 You can type directly on a selected relationship to specify the relationship type.
 This can be done in the details panel as well.
 The casing convention for relationship types is upper-case SNAKE_CASE, see link:https://neo4j.com/docs/cypher-manual/current/syntax/naming/#_recommendations[Cypher Manual -> Recommendations] for more information.
 
-The relationship needs to be mapped to a file and have at least one property, but again, this is not necessary to create the relationship.
-The section on xref:import/mapping.adoc[Mapping] covers this.
+The relationship needs to be mapped to a file and map to the node IDs on the nodes it connects, but again, this is not necessary to create the relationship.
+The section on xref:import/mapping.adoc[Map data] covers this.
 
 A relationship always has a direction, and if needed, you can reverse the direction in your model with a button, as shown below.
 
