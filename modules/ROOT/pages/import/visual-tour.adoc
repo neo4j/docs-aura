@@ -91,7 +91,8 @@ For more information about constraints and indexes, see xref:import/indexes-and-
 == Import jobs
 
 The *Import jobs* tab contains a list of import jobs.
-An import job can be running or finished successfully or with errors, and it can be cancelled.
+An import job can be *submitted*, *running* or *finished*.
+It can complete successfully or finish with errors, and it can be cancelled.
 Use the *[...]* menu to view the details of the import jobs.
 
 [.shadow]
@@ -100,4 +101,4 @@ image::import-jobs.png[]
 
 Note that only import jobs from *external sources* are listed here.
 This is because streaming local files is not strictly an import, but rather an operation that runs queries from your browser.
-This means that the import stops if the browser session ends, which also means it doesn't provide the progress and completion information that you can return to later.
+This means that the streaming stops if the browser session ends, which also means it doesn't provide the progress and completion information that you can return to later.
