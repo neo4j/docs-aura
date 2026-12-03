@@ -1,5 +1,5 @@
 :description: This section introduces data modeling.
-= Data modeling
+= Model data
 
 The data model is the is the blueprint for the database.
 It defines how the data is organized and is the key to create a graph from your data.
@@ -9,7 +9,7 @@ Nodes need to have a *label* and one or more *properties*.
 Relationships need to have a *type* and need to contain the *properties* used as node IDs for the nodes it is connecting.
 
 You can add a new model and see your available models (if you have any) in the *Graph models* tab.
-If you add a new model, you can either either *Connect to a data source* to select a source from your list (see xref:import/file-provision.adoc[] for information about data sources), or you can drag and drop (or browse for) local flat files.
+If you add a new model, you can either *Connect to a data source* to select a source from your list (see xref:import/file-provision.adoc[] for information about data sources), or you can drag and drop (or browse for) local flat files.
 
 Once you have defined your data source, you can choose to create a model from the data, in which case you are taken to the *data model panel*.
 At this point, a *model ID* is generated and appended to the URL.
@@ -43,7 +43,7 @@ image::import-toolbar.png[]
 
 The most efficient way to create your model is to complete the mapping of each element, ie. select source file, IDs, and properties, before moving on to the next element.
 Being familiar with your files is essential to creating a good model.
-See the section on xref:import/mapping.adoc[Mapping] for more information.
+See the section on xref:import/mapping.adoc[Map data] for more information.
 
 If you opt to generate a model, the workflow is useful to verify that everything is labeled, connected, and mapped the correct way.
 
@@ -60,7 +60,7 @@ Use *Map from table* to select from the properties available in the selected sou
 You need to select at least *one* property, so it can serve as the *node ID*.
 
 The mapping is not necessary to create the node, nor is adding properties, but both need to be done before the import can be run.
-See xref:import/mapping.adoc[Mapping] for more information on mapping.
+See xref:import/mapping.adoc[Map data] for more information on mapping.
 
 == Create a relationship
 
@@ -83,7 +83,7 @@ This can be done in the details panel as well.
 The casing convention for relationship types is upper-case SNAKE_CASE, see link:https://neo4j.com/docs/cypher-manual/current/syntax/naming/#_recommendations[Cypher Manual -> Recommendations] for more information.
 
 The relationship needs to be mapped to a file and map to the node IDs on the nodes it connects, but again, this is not necessary to create the relationship.
-The section on xref:import/mapping.adoc[Mapping] covers this.
+The section on xref:import/mapping.adoc[Map data] covers this.
 
 A relationship always has a direction, and if needed, you can reverse the direction in your model with a button, as shown below.
 

@@ -32,6 +32,9 @@ If any element is missing the green checkmark in the model, it will *not* be inc
 When you are happy with the model and the mapping is complete, the import can begin.
 Use *Run import* to start the process.
 
+If you are streaming local files, all you need is to select an instance to import to.
+But if you are importing from external sources, there are a few more steps, as described below.
+
 [.shadow]
 .Import options
 image::import-options.png[width=600]
@@ -40,7 +43,7 @@ Verify that the data source is correct, then you need to select which Aura insta
 If your instance contains xref:managing-instances/multiple-databases.adoc[multiple databases], you are prompted to select a target database before running the import.
 If your instance is an *Aura Free*, you are prompted to enter your database credentials.
 
-Depending on your data source, you have two options for import:
+You have two options for import (*not* available for local files):
 
 * *Bulk import* (currently in *Preview*)
 * *Online import*

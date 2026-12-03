@@ -2,7 +2,7 @@
 :description: This section gives an overview of the Import service.
 = Quick start
 
-The Import service UI consists of three tabs; *Data sources*, *Graph models*, and *Import jobs*.
+The Import service UI consists of three tabs; *Data sources*, *Import models*, and *Import jobs*.
 These reflect the three stages of importing data; provide the data, i.e., configure a source to fetch the data from, model the data, i.e., define how the data is organized, and finally, run the import.
 
 If you haven't previously imported any data, all three are empty, otherwise sources, models, and import jobs are listed here.
@@ -33,9 +33,9 @@ The quickest way is to accept to have a model generated, but you can draw your o
 If you opt to have a model generated, this can be done either by inferring it from the schema *or* generate a model with AI.
 Regardless of which option for generation you choose, you should *always* verify that the model is accurate.
 
-If you use local files, you can upload a _.json_ file containing your model, if available, or draw your own.
+If you use local files, you can upload a _.json_ file containing your model, if available, or draw your own, in addition to have one generated.
 
-If you generate a model from your relational data the model is already mapped to your tables.
+If you generate a model, it is already mapped to your tables.
 This is indicated by a green checkmark in the model.
 If you upload a local model, this may or may not be mapped already (it depends on whether it was mapped when first exported or not).
 If any element is unmapped, the import will fail and you will be prompted to add the missing mapping information.
