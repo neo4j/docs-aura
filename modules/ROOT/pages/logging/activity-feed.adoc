@@ -178,6 +178,8 @@ curl https://api.neo4j.io/v2beta1/organizations/$YOUR_ORG_ID/activity-feed?page_
 
 == Action ID reference
 
+Some actions are logged with a different `action_name` on instances with multiple databases, but keep the same `action_id`.
+
 .Actions in activity feed
 [opts="header",cols="<,>,<,<"]
 |===
@@ -241,25 +243,45 @@ a| `action_id`
 | Instance Actions
 | An internal resume operation
 
-| DATA_SNAPSHOT_CREATE_ON_DEMAND
+| DATA_INSTANCE_SNAPSHOT_CREATE_ON_DEMAND
 | 0101
 | Data Management
-| An on-demand snapshot has been created
+| An on-demand instance snapshot has been created for a single database instance
 
-| DATA_SNAPSHOT_EXPORT
+| DATA_RESTORE_POINT_CREATE
+| 0101
+| Data Management
+| A restore point has been created for a multiple database instance
+
+| DATA_INSTANCE_SNAPSHOT_EXPORT
 | 0102
 | Data Management
-| A snapshot has been downloaded
+| An instance snapshot has been downloaded
 
-| DATA_SNAPSHOT_RESTORE
+| DATA_INSTANCE_SNAPSHOT_RESTORE
 | 0103
 | Data Management
-| A snapshot has been restored
+| An instance snapshot has been restored for a single database instance
 
-| DATA_BACKUP_RESTORE
+| DATA_WHOLE_INSTANCE_RESTORE
+| 0103
+| Data Management
+| The whole instance has been restored for a multiple database instance
+
+| DATA_DATABASE_BACKUP_RESTORE
 | 0104
 | Data Management
-| A backup has been restored
+| A database backup has been restored
+
+| DATA_BACKUP_CREATE_ON_DEMAND
+| 0105
+| Data Management
+| An on-demand backup has been created
+
+| DATA_BACKUP_EXPORT
+| 0106
+| Data Management
+| A backup has been downloaded
 
 | INVITE_CREATE
 | 0201
@@ -455,4 +477,14 @@ a| `action_id`
 | 0702
 | Billing Account Management
 | Project is linked to a billing account
+
+| DATABASE_CREATE
+| 0801
+| Database Actions
+| A database has been created
+
+| DATABASE_DELETE
+| 0802
+| Database Actions
+| A database has been deleted
 |===
