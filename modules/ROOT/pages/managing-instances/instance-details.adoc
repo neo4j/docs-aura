@@ -86,7 +86,23 @@ The following statuses are possible:
 |===
 | Status
 | Description
-| Queryable
+| Queryable footnote:[This indicates whether you can connect to, query, or run other operations against the database(s) in the instance while in indicated status.]
+
+| Running
+| The instance is online and ready to accept connections and Cypher queries.
+| {check-mark}
+
+| Pausing
+| The instance is about to be paused.
+| {cross-mark}
+
+| Paused
+| The instance is stopped but not deleted and all data is retained. Cost is reduced.
+| {cross-mark}
+
+| Resuming
+| The instance is starting after having been paused.
+| {cross-mark}
 
 | Loading data
 | Data is being loaded into the instance, for example when a clone destination is populated, or restore from file.
@@ -96,33 +112,17 @@ The following statuses are possible:
 | The last data load did not succeed. The instance is running normally.
 | {check-mark}
 
+| Restoring
+| Data is being restored into the instance from a snapshot or a backup.
+| {cross-mark}
+
 | Overwriting
 | The instance's data is being replaced, for example by a clone to an existing instance.
 The instance is *not* available during this process, but returns to *Running* when the load completes.
 | {cross-mark}
 
-| Paused
-| The instance is stopped but not deleted and all data is retained. Cost is reduced.
-| {cross-mark}
-
-| Pausing
-| The instance is about to be paused.
-| {cross-mark}
-
 | Resizing
 | A change to memory or storage is in progress.
-| {cross-mark}
-
-| Resuming
-| The instance is starting after having been paused.
-| {cross-mark}
-
-| Running
-| The instance is online and ready to accept connections and Cypher queries.
-| {check-mark}
-
-| Suspended
-| The instance is running a deprecated version of Neo4j or its account has outstanding charges.
 | {cross-mark}
 
 | Updating
@@ -131,6 +131,10 @@ The instance is *not* available during this process, but returns to *Running* wh
 
 | Upgrading
 | A tier upgrade is in progress, for example from Professional to Business Critical.
+| {cross-mark}
+
+| Suspended
+| The instance is running a deprecated version of Neo4j or its account has outstanding charges.
 | {cross-mark}
 |===
 
