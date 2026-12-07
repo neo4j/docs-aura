@@ -251,21 +251,75 @@ This applies to drivers, the Query API, and other external sources.
 == Supported features
 
 Multiple databases are supported across Aura tools.
-There are some things to consider when working with multiple databases:
+The following table describes supported features and considerations when working with multiple databases.
 
-* xref:managing-instances/backup-restore-export.adoc#multi-db-instance-restore[Backup, export, and restore]: Either back up and restore databases individually or restore the whole instance to a restoration point.
-// or restore the whole instance.
-* xref:explore/introduction.adoc[Bloom and Query]: When connecting, select the target database using the connection bar.
-* xref:metrics/view-metrics.adoc#multi-db-instances[Metrics] and xref:logging/query-log-analyzer.adoc[Logs]: Switch between databases using the Database dropdown in Metrics and see Database specific Query logs. Includes xref:metrics/metrics-integration/introduction.adoc[Metrics Integration] and xref:logging/log-forwarding.adoc[Log Forwarding].
-* link:https://neo4j.com/docs/aura/platform/api/specification/?urls.primaryName=Aura%20v2beta1[Aura API]: See xref:managing-instances/multiple-databases.adoc#_api_requirements[API requirements]
-* xref:import/import.adoc#run-import[Import]: Select the instance and the target database when running an import.
-* xref:managing-instances/backup-restore-export.adoc#restore-backup[Restore]: Restore a database using Database Restore, drag and drop, or use xref:managing-instances/backup-restore-export.adoc#neo4j-admin-upload[`neo4j-admin database upload`].
-* xref:security/index.adoc[Security & Networking]: xref:/security/ip-filtering.adoc[IP filtering], xref:security/secure-connections.adoc#_private_endpoints[Private endpoints] and xref:security/customer-managed-keys.adoc[Customer Managed Keys] (where available for the Aura tier)
-* xref:security/single-sign-on.adoc[Single Sign-On]: Authenticate users accessing the instance.
+.AuraDB multiple databases: what's included as of December 2026
+[cols="1,3,2",options="header"]
+|===
+| Feature area
+| Supported features
+| Unsupported features
 
-[NOTE]
-====
-Updates about supported features will be added to link:https://neo4j-aura.canny.io/changelog[Canny].
-====
+| *Operations*
+| • Create, delete, rename (at the database-level) +
+• Resize, pause and resume (at the instance-level)
+| • Vector optimization +
+• Change default database +
+• CDC +
+• Secondaries
 
+| xref:import/import.adoc#run-import[Data Import]
+| • Select the instance and target database when running an import +
+• Bulk data import
+| Document Intelligence
 
+| Database Restore
+| Restore a database using: +
+• Database Restore +
+• xref:managing-instances/backup-restore-export.adoc#restore-backup[Drag and drop] +
+• xref:managing-instances/backup-restore-export.adoc#neo4j-admin-upload[`neo4j-admin database upload`]
+| —
+
+| *xref:metrics/view-metrics.adoc#multi-db-instances[Metrics] and xref:logging/query-log-analyzer.adoc[logs]*
+| • Switch between databases using the Database dropdown +
+• View database-specific query logs +
+• Includes xref:metrics/metrics-integration/introduction.adoc[Metrics Integration] (CMI) and xref:logging/log-forwarding.adoc[Log Forwarding].
+| —
+
+| xref:managing-instances/backup-restore-export.adoc#multi-db-instance-restore[*Backup, export, and restore*]
+| • Back up and restore databases individually, or restore the whole instance to a restore point +
+• Per-database backups (ad hoc, hourly, daily) and automatic instance snapshots
+| —
+
+| *Cloning*
+| —
+| • Database cloning +
+• Instance cloning
+
+| *Connectivity*
+| Standard instance ID connection with database ID
+| Seamless connection to a database from the console (for Business Critical)
+
+// * xref:security/index.adoc[Security & Networking]: xref:/security/ip-filtering.adoc[IP filtering], xref:security/secure-connections.adoc#_private_endpoints[Private endpoints] and xref:security/customer-managed-keys.adoc[Customer Managed Keys] (where available for the Aura tier)
+
+| xref:security/index.adoc[Security & Networking]
+| • Instance-level RBAC +
+• xref:security/single-sign-on.adoc[Single sign-on]: Authenticate users accessing the instance +
+• xref:/security/ip-filtering.adoc[IP filtering] +
+• xref:security/secure-connections.adoc#_private_endpoints[Private endpoints] +
+• xref:security/customer-managed-keys.adoc[Customer Managed Keys] where available for the Aura tier
+| —
+
+| *Management*
+| • link:https://neo4j.com/docs/aura/platform/api/specification/?urls.primaryName=Aura%20v2beta1[Aura API]: See xref:managing-instances/multiple-databases.adoc#_api_requirements[API requirements] +
+• Aura Console
+| Custom endpoints
+
+| *Querying and dev tools*
+| • Standard driver and HTTP query +
+• xref:explore/introduction.adoc[Bloom and Query]: When connecting, select the target database using the connection bar +
+• Explore and other developer tools
+| • Cross-database querying (Composite) +
+• MCP +
+• Aura Agent
+|===
