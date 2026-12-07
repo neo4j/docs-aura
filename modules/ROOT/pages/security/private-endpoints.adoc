@@ -1,12 +1,7 @@
-= Private Endpoints for Business Critical on AWS (Preview feature)
+= Private Endpoints for Business Critical on AWS
 
 
 label:AuraDB-Business-Critical[]
-
-[IMPORTANT]
-====
-This preview feature is governed by the link:https://neo4j.com/legal-terms/aura-feature-specific-terms[Experimental Service Terms] in your customer agreement with Neo4j. Updates about supported regions will be added to link:https://neo4j-aura.canny.io/changelog[Canny].
-====
 
 AuraDB supports Private Endpoints for the Business Critical tier, allowing authorized users to establish a private, secure connection for direct access traffic between VPCs; typically an application VPC and the VPC where Aura instances are running. 
 This connection utilizes AWS PrivateLink, which ensures that scoped traffic traverses the cloud provider backbone network and is not exposed to the public internet when properly configured. 
@@ -36,16 +31,7 @@ This provides a simple mechanism for ensuring that direct traffic is using the p
 
 == Regions
 
-Private endpoints are available only for AWS in the following regions for the launch of Public Preview. 
-This will be expanded to include all regions where AuraDB Business Critical is available throughout the Preview.
-
-* `eu-west-1 | Ireland`
-* `eu-west-2 | United Kingdom (London)`
-* `eu-west-3 | France (Paris)`
-* `eu-central-1 | Germany (Frankfurt)`
-* `us-east-1 | United States (North Virginia)`
-* `us-east-2 | United States (Ohio)`
-* `us-west-2 | United States (Oregon)`
+Private endpoints are available for all regions where AuraDB Business Critical is available.
 
 [NOTE]
 ====
