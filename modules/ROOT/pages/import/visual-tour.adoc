@@ -2,44 +2,103 @@
 :description: This section provides an overview of the Import user interface.
 = Visual tour
 
-Once you have connected to a data source, Importer's interface is the same regardless of your data source.
+
+== Data sources
+
+When you first open Import, you start at the *Data sources* tab, as described in the xref:import/quick-start.adoc[Quick start] section.
+If you have connected any data sources previously, they are listed here, and if not, this is where you do so.
+You can add additional sources or use the *[...]* menu on an existing source to create a model from the data.
+
+[.shadow]
+.Data sources tab
+image::data-sources.png[]
+
+== Import models
+
+The *Import models* tab contains existing models, if you have any.
+You can create new models or edit existing ones.
+
+[.shadow]
+.Import models tab
+image::import-models.png[]
+
+== Modeling screen
+
+When you create a new model (or open an existing model), you are taken to the modeling screen.
+The modelling is the same regardless of data source.
 It is divided into three parts, the data source panel where you provide the tables/files, the data model panel where you draw your model, and the details panel where you map your model to your tables.
 
 [.shadow]
-image::upx-import2.png[]
+image::import-ui.png[]
 
-== Data source panel
+=== Data source panel
 
 The source tables for the import are placed here.
 If you are using local CSV files, either you drag and drop them here or browse for them.
 Each table can be expanded using the dropdown option, to display the header and the first row of the table.
-The `...` menu allows you to delete the table.
+The *[...]* menu allows you to delete the table.
 See xref:import/file-provision.adoc[] for more information about files and tables.
 
-== Data model panel
+=== Data model panel
 
 The center of the UI is the canvas used to create the data model on.
 When you have a model, this panel is where you can see if there are errors in mapping.
 See xref:import/modeling.adoc[] for more information about the data model.
 
-== Add node
+=== Toolbar
 
-This button adds a node to the data model, **not** to the database.
+The toolbar has buttons for adding nodes and relationships, reversing direction of relationships, single/box selection, zoom options, auto-layout, and deleting selected elements.
+Any changes you use these buttons for changes the data model, **not** the database.
 See xref:import/modeling.adoc[] about how to create the data model.
 
-== Delete selection
+=== Model options
 
-Select one or more elements on the canvas and then use this button to delete them.
+This dropdown contains options for model generation.
+If you don't want to manually create the model, you can either *Generate with AI* or *Generate from schema*.
 
-== More menu
+=== Preview
 
-The `...` menu contains options to open a saved model, with or without data, to save your current model, with or without data, settings for the import, and an option to clear everything.
-For more information on the settings, see xref:import/mapping.adoc#exclude-list[Node exclude list].
+Use the *Preview* button to either preview a selected part or the full model.
+The first few rows of files are used to approximate the structure of your graph and this requires a connection to an instance.
+Nothing is written to the instance until you run the import, which you can do from the preview.
 
-== Details panel
 
-The details panel contains two tabs, _Definition_ and _Constraints & Indexes_.
-The _Defintion_ tab is where you give labels to nodes and relationships, map them to files from the data source panel, and specify their properties.
+=== Run import
+
+When the model is complete, i.e. when every element is mapped and has a green check mark, you can run the import.
+You need to select an instance to import to.
+
+=== More menu
+
+The *[...]* menu contains options to open a saved model, with or without data, and to save your current model, with or without data.
+You can find settings for the import, see xref:import/mapping.adoc#exclude-list[Node exclude list] for more information.
+Additionally, you can generate a Cypher script that you can use directly in your load script, based on your model and mapping.
+This can be downloaded with or without data.
+Lastly, you can also clear everything from the *[...]* menu.
+
+=== Details panel
+
+The details panel is where you specify an element in the model.
+You have to give a node a *label* and a relationship a *type*.
+
+The details panel also contains three tabs, *Properties*, *Constraints*, and *Indexes*.
+The *Properties* tab is where you map the selected element to files from the data source panel, and specify their properties.
 See xref:import/mapping.adoc[] for more information.
-The _Constraints & Indexes_ tab allows you to see details about constraints and indexes and lets you add or modify the latter.
-See xref:import/indexes-and-constraints.adoc[] for more information.
+The *Constraints* tab lists existing and available constraints on the graph element, based on its assigned properties.
+The *Indexes* tab lists available indexes.
+For more information about constraints and indexes, see xref:import/indexes-and-constraints.adoc[].
+
+== Import jobs
+
+The *Import jobs* tab contains a list of import jobs.
+An import job can be *submitted*, *running* or *finished*.
+It can complete successfully or finish with errors, and it can be cancelled.
+Use the *[...]* menu to view the details of the import jobs.
+
+[.shadow]
+.Import jobs tab
+image::import-jobs.png[]
+
+Note that only import jobs from *external sources* are listed here.
+This is because streaming local files is not strictly an import, but rather an operation that runs queries from your browser.
+This means that the streaming stops if the browser session ends, which also means it doesn't provide the progress and completion information that you can return to later.

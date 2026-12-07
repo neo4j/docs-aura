@@ -24,6 +24,10 @@ Additionally, you can connect to your instance from various external sources, su
 These sources typically require a connection URI, instance user name, and instance password.
 The URI and credentials can be found in the instance credentials file that you downloaded from the Aura console when your instance was created, as described below.
 
+Most connections do not require more than the connection URI, but if your network restricts outbound traffic you must allow connections to Aura explicitly.
+Your instance's public IP address is determined by its cloud provider region and Aura tier.
+For more information about IP addresses and ports for Aura instances, see xref:security/ip-addresses.adoc[IP addresses and ports].
+
 == Connection methods
 
 Aura connection uses an automated fail over, initially attempting to use `neo4j+s://` but switching to `https://` if an issue is identified.
@@ -33,7 +37,7 @@ The default is `neo4j+s//`.
 
 The connection method protocol is used for the communication between the Neo4j database server and the client application or tool.
 For more information about connection schemes, see link:https://neo4j.com/docs/operations-manual/current/configuration/connectors/[Operations Manual -> Configure network connectors] and link:https://neo4j.com/docs/bolt/current/bolt/[Bolt Protocol].
-There is also information regarding xref:security/ip-addresses.adoc[IP addresses and ports].
+
 
 === *neo4j+s://*
 
@@ -60,9 +64,9 @@ Use that file to debug the issue yourself, or share it with Support.
 == Multi-database instances
 
 If your instance contains xref:managing-instances/multiple-databases.adoc[multiple databases] use the Database dropdown to select the database you want to work with.
-When connecting to a multi-database instance from an external client, specify the `database name` as part of the connection. 
-The database name identifies which database to access. 
-If no database name is provided, you will connect to the default database. 
+When connecting to a multi-database instance from an external client, specify the `database name` as part of the connection.
+The database name identifies which database to access.
+If no database name is provided, you will connect to the default database.
 This applies to drivers, the Query API, and other external sources.
 
 [.shadow]
