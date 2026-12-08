@@ -7,13 +7,14 @@ label:AuraDB-Business-Critical[]
 
 [IMPORTANT]
 ====
-The Aura API endpoints for Document Intelligence (`unstructured-import-jobs`) are available in version `v2beta2`, and as such, may change or be removed without notice.
+The Aura API endpoints for Document Intelligence (`unstructured-import-jobs`) are available in version `v2beta1`, and as such, may change or be removed without notice.
 They are not recommended for production use.
 ====
 
-Using the Aura API v2beta2, you can start an import from a script or CLI.
+Using the Aura API v2beta1, you can start an import from a script or CLI.
 This loads documents from a data source into an AuraDB instance, using a graph schema that you provide.
 The API returns once the import is accepted and then you can poll the operation until it finishes.
+For a full reference of the v2beta1 release of the Aura API, see the link:{neo4j-docs-base-uri}/aura/platform/api/specification/?urls.primaryName=Aura%20v2beta1[Aura API] specification.
 
 == Prerequisites
 
