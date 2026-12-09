@@ -1,0 +1,308 @@
+= Export Snowflake data for Aura bulk import
+:description: This page describes how to transform tables from Snowflake into Parquet or CSV format to import into Neo4j Aura using bulk import.
+
+This guide shows how to unload tables from Snowflake into a cloud bucket as Parquet or CSV files that Aura bulk import can read.
+
+[NOTE]
+====
+Snowflake is a third party and this guide is based on the information available at the time of writing and may not reflect the current state.
+====
+
+The export itself is standard Snowflake `COPY INTO <location>`.
+This guide only covers the choices that matter for bulk import.
+
+
+== Select a format
+
+All the files in one import must be in the same format which means that you cannot import some nodes and relationships as Parquet and others as CSV.
+
+If any table has an `ARRAY` or `VECTOR` column, use CSV for every table.
+Snowflake cannot unload them to Parquet as lists (see section 3).
+Otherwise, use Parquet since this keeps your column names and is compressed.
+CSV must be unloaded uncompressed, which takes considerably more space in the bucket.
+
+The differences per type are in the tables in section 3.
+
+== Prerequisites
+
+You need a bucket that Snowflake can write to and Aura Import can read.
+
+If your Snowflake account already has an external stage (see link:https://docs.snowflake.com/en/sql-reference/sql/create-stage[Snowflake documentation -> Create stage]) in the bucket (a named location such as `@my_stage` that your administrator set up), you can skip steps 1 and 2.
+In section 4, unload to `@my_stage/<path>/` instead of the `gcs://`, `s3://` or `azure://` URL, and leave out the `STORAGE_INTEGRATION` line.
+
+. Create a storage integration so Snowflake can write to the bucket.
+This needs the `ACCOUNTADMIN` role or the `CREATE INTEGRATION` privilege, so you may have to ask your Snowflake administrator.
+See the Snowflake documentation per cloud:
+   - link:https://docs.snowflake.com/en/user-guide/data-load-s3-config-storage-integration[Amazon S3]
+   - link:https://docs.snowflake.com/en/user-guide/data-load-gcs-config[Google Cloud Storage]
+   - link:https://docs.snowflake.com/en/user-guide/data-load-azure-config[Azure]
+. Grant your Snowflake role usage on the integration.
+. Give Aura Import read access to the same bucket.
+This is a separate credential from the one Snowflake uses to write.
+The credentials each cloud needs are listed in xref:/import/data-sources.adoc[Data sources].
+Bulk import does not support public buckets.
+
+For more information on how unloading to each cloud works, see link:https://docs.snowflake.com/en/user-guide/data-unload-s3[Amazon S3], link:https://docs.snowflake.com/en/user-guide/data-unload-gcs[Google Cloud Storage], link:https://docs.snowflake.com/en/user-guide/data-unload-azure[Azure].
+
+== Write the `SELECT` for each table
+
+Some Snowflake types need converting so it is *not* recommended to unload with `SELECT *`.
+Rather, list the columns and keep in mind that the order of the columns in the `SELECT` is the order of the columns in the files.
+
+Run `DESCRIBE TABLE <table>` to see the column types.
+The tables below show the type names it outputs.
+For example, `INT` and `BIGINT` columns show as `NUMBER(38,0)`, and `TEXT` and `STRING` columns show as `VARCHAR`.
+Do *not* use `information_schema.columns` for this, because it shows every array as `ARRAY` without the type of its elements.
+
+.Numbers, text and other types
+[options="header",cols="3,3,2,2"]
+|===
+| Type in `DESCRIBE TABLE`
+| Use in the `SELECT`
+| Imported as (Parquet)
+| Imported as (CSV)
+
+| `NUMBER(p,0)`
+| `col::BIGINT`
+| integer
+| integer
+
+| `NUMBER(p,s)` with `s > 0`, `FLOAT`
+| `col`
+| float
+| float
+
+| `BOOLEAN`
+| `col`
+| boolean
+| boolean
+
+| `VARCHAR`
+| `col`
+| string
+| string
+
+| `BINARY`
+| `TO_VARCHAR(col, 'HEX')`
+| string (hex)
+| string (hex)
+
+| `OBJECT`, `VARIANT`, `ARRAY` of objects
+| `col`
+| string (JSON)
+| string (JSON)
+
+| `GEOGRAPHY`, `GEOMETRY` footnote:[`GEOGRAPHY` and `GEOMETRY` are written in the format set by the `GEOGRAPHY_OUTPUT_FORMAT` and `GEOMETRY_OUTPUT_FORMAT` session parameters, GeoJSON by default.]
+| `col`, or `ST_ASWKT(col)` for WKT
+| string
+| string
+|===
+
+
+
+.Dates and times
+[options="header",cols="3,4,2,2"]
+|===
+| Type in `DESCRIBE TABLE` | Use in the `SELECT` | Imported as (Parquet) | Imported as (CSV)
+
+| `DATE`
+| `col`
+| date
+| date
+
+| `TIME`
+| `col`
+| time (zoned, UTC)
+| local time
+
+| `TIME`, as text
+| `TO_VARCHAR(col, 'HH24:MI:SS.FF3')`
+| string
+| string
+
+| `TIMESTAMP_NTZ`
+| `col`
+| local datetime
+| local datetime
+
+| `TIMESTAMP_LTZ`
+| `col::TIMESTAMP_NTZ`
+| local datetime
+| local datetime
+
+| `TIMESTAMP_TZ` (recommended)
+| `CONVERT_TIMEZONE('UTC', col)::TIMESTAMP_NTZ`
+| local datetime
+| local datetime
+
+| `TIMESTAMP_TZ`, keep the offset
+| `+TO_VARCHAR(col, 'YYYY-MM-DD"T"HH24:MI:SS.FF3TZH:TZM')+`
+| string
+| datetime (zoned)
+|===
+
+Always convert `TIMESTAMP_TZ` and `TIMESTAMP_LTZ` columns.
+If you leave them unloaded, Parquet fails with `TIMESTAMP_TZ and LTZ types are not supported for unloading to Parquet`, and CSV drops the offset.
+See link:https://docs.snowflake.com/en/user-guide/data-unload-considerations[Snowflake documentation] for more information about unloading considerations.
+
+`TIMESTAMP_LTZ` values are converted in the session time zone.
+You need to set it explicitly (`ALTER SESSION SET TIMEZONE = 'UTC'`) before you export.
+
+Timestamps keep millisecond precision and digits beyond milliseconds are lost.
+
+Timestamps written as text must have a `T` between the date and the time.
+Snowflake writes a space by default.
+The expressions above and the CSV settings in section 4 use the `T` formatting.
+
+.Arrays and vectors (CSV only)
+[options="header",cols="3,5,2"]
+|===
+| Type in `DESCRIBE TABLE` | Use in the `SELECT` | Imported as (CSV)
+
+| `ARRAY` or `ARRAY(<type>)` of integers, floats, strings or dates
+| `ARRAY_TO_STRING(col::ARRAY, ';')`
+| array or vector
+
+| `ARRAY` or `ARRAY(<type>)` of timestamps
+| `+ARRAY_TO_STRING(TRANSFORM(col::ARRAY, x -> TO_VARCHAR(x::TIMESTAMP_NTZ, 'YYYY-MM-DD"T"HH24:MI:SS.FF3')), ';')+`
+| datetime array
+
+| `VECTOR(...)`
+| `ARRAY_TO_STRING(TO_ARRAY(col), ';')`
+| vector
+|===
+
+`ARRAY_TO_STRING` only accepts a plain `ARRAY`.
+A structured array, which `DESCRIBE TABLE` shows with its element type (for example `ARRAY(DATE)`), fails with `Invalid argument types for function 'ARRAY_TO_STRING'` unless you cast it with `::ARRAY` first.
+On a plain `ARRAY` the cast changes nothing.
+
+Snowflake cannot unload a `VECTOR` column as it is.
+An `ARRAY` unloaded as it is becomes JSON text such as `[1,2,3]`, which is imported as a string, and a structured `ARRAY(...)` in Parquet becomes unreadable binary.
+See link:https://docs.snowflake.com/en/sql-reference/functions/array_to_string[Snowflake documentation] on `ARRAY_TO_STRING` and link:https://docs.snowflake.com/en/sql-reference/functions/to_array[Snowflake documentation] on `TO_ARRAY` for more information.
+
+Timestamp arrays need the `TRANSFORM`, because `ARRAY_TO_STRING` alone writes each timestamp with a space instead of `T`.
+
+Choose a delimiter that cannot appear in your array values.
+This guide uses `;`.
+The delimiters Aura Import accepts are: `,`, `;`, `|`, `` ``, `:`, `\t`, `\n`, where the latter two represent the tab character and new line, respectively.
+
+An empty array, or a `NULL` array, is imported without the property.
+A `NULL` element inside an array becomes an empty element.
+
+== Unload each table
+
+Unload every table into its own empty prefix.
+Use the `gcs://`, `s3://` or `azure://` URL form for your cloud, as described in the link:https://docs.snowflake.com/en/sql-reference/sql/copy-into-location[Snowflake documentation] on COPY INTO &lt;location&gt; reference.
+For GCS this is `gcs://`, not `gs://`.
+
+The import reads every file that matches the path, so a prefix must hold the files of *one table and nothing else*.
+Snowflake splits large tables into several files (16 MB each by default), which is fine.
+If you unload a table again, delete the old files first, because `OVERWRITE = TRUE` only replaces files with the same name and any leftovers would be imported too.
+Do not use `PARTITION BY`, because bulk import does not read partition folders.
+
+=== Parquet
+
+[source,sql]
+----
+COPY INTO 'gcs://<bucket>/<prefix>/<table>/'
+FROM (
+  SELECT <columns from section 3>
+  FROM <database>.<schema>.<table>
+)
+STORAGE_INTEGRATION = <integration>
+FILE_FORMAT = (TYPE = PARQUET)
+HEADER = TRUE
+OVERWRITE = TRUE;
+----
+
+`HEADER = TRUE` keeps the column names from your `SELECT`.
+Without it Snowflake writes `col1`, `col2`, ….
+Snowflake turns unquoted names into uppercase, so alias a column in double quotes (`col AS "myName"`) to keep lowercase letters.
+
+
+=== CSV
+
+[source,sql]
+----
+COPY INTO 'gcs://<bucket>/<prefix>/<table>/'
+FROM (
+  SELECT <columns from section 3>
+  FROM <database>.<schema>.<table>
+)
+STORAGE_INTEGRATION = <integration>
+FILE_FORMAT = (
+  TYPE = CSV
+  COMPRESSION = NONE
+  FIELD_OPTIONALLY_ENCLOSED_BY = '"'
+  NULL_IF = ('')
+  TIMESTAMP_FORMAT = 'YYYY-MM-DD"T"HH24:MI:SS.FF3'
+  TIME_FORMAT = 'HH24:MI:SS.FF3'
+)
+HEADER = FALSE
+OVERWRITE = TRUE;
+----
+
+Snowflake's default CSV output does not match what bulk import reads, so the query changes several defaults.
+By default Snowflake compresses the files to `.csv.gz`, but bulk import only accepts files that end in `.csv`, so `COMPRESSION = NONE` turns compression off. `HEADER = FALSE` leaves out the header row, which the files must *not* have.
+
+The two format settings matter for dates and times.
+Snowflake writes timestamps with a space between the date and the time, and bulk import cannot convert timestamps in that form, so `TIMESTAMP_FORMAT` puts a `T` there instead.
+`TIME_FORMAT` keeps the milliseconds of `TIME` columns, which are otherwise cut to whole seconds.
+
+`FIELD_OPTIONALLY_ENCLOSED_BY` quotes text values, so a comma inside a value does not split it, and `NULL_IF = ('')` writes `NULL` as an empty field.
+
+
+== Check the output
+
+`COPY INTO` returns one row per file with its row count.
+Check that the total matches the row count of the source table, and that the files end in `.parquet` (for example `data_0_0_0.snappy.parquet`) or `.csv`.
+
+== Set up the import
+
+Follow the the instructions in xref:import/data-sources.adoc#data-source-snowflake[Data sources -> Snowflake] to add the bucket as a data source, in xref:import/modeling.adoc[Model data] to create the model, and then map the tables as described in xref:import/mapping.adoc[Map data] and finally run the import, as described in xref:import/import.adoc[Run the import].
+
+[NOTE]
+====
+Bulk import stops the database and overwrites all existing data in it.
+See xref:import/import.adoc[Run the import] for more information.
+====
+
+The steps below are specific to the files you unloaded.
+
+=== Create the data source
+
+. Add one bucket path per unloaded prefix, with a glob that covers all its files (`*.parquet` or `*.csv`).
+Aura Import uses a different URL form than Snowflake for GCS and Azure:
++
+[options="header",cols="1,4,4"]
+|===
+| Cloud
+| In `COPY INTO`
+| In Aura Import
+
+| GCS
+| `gcs://<bucket>/<prefix>/<table>/`
+| `gs://<bucket>/<prefix>/<table>/*.parquet`
+
+| S3
+| `s3://<bucket>/<prefix>/<table>/`
+| `s3://<bucket>/<prefix>/<table>/*.parquet`
+
+| Azure
+| `azure://<account>.blob.core.windows.net/<container>/<prefix>/<table>/`
+| `az://<container>/<prefix>/<table>/*.parquet`
+|===
+
+. For CSV with array or vector columns, set the array and vector delimiter to the delimiter you used in `ARRAY_TO_STRING` (section 3). Without a delimiter, no arrays or vectors are proposed.
+
+=== Create the model
+
+. Check the type of every property.
+Import suggests a type for each column based on your data.
+If a suggested type is not what you expect, open the type dropdown to see the other supported types, and pick yours if it is there.
+For example:
++
+* A list of numbers can be proposed as an array or as a vector, depending on the structure of your data. For example, lists that all have the same length are proposed as vectors. Both array and vector types are offered if your data supports it, so pick the one you want.
+* A list of timestamps is proposed as a zoned datetime array. Switch it to a local datetime array if your values have no offset.
+
+. For CSV, rename `column0`, `column1`, … to the names you want.
