@@ -269,10 +269,10 @@ The following table describes what is supported and unsupported when working wit
 • CDC +
 • Secondaries
 
-| xref:import/import.adoc#run-import[*Data Import*]
+| xref:import/import.adoc#run-import[*Import*]
 | • Select the instance and target database when running an import +
 • Bulk data import
-| Document Intelligence
+| —
 
 | xref:metrics/view-metrics.adoc#multi-db-instances[*Metrics*] *and* xref:logging/query-log-analyzer.adoc[*logs*]
 | • Switch between databases using the Database dropdown +
@@ -280,9 +280,9 @@ The following table describes what is supported and unsupported when working wit
 • Includes xref:metrics/metrics-integration/introduction.adoc[Metrics Integration] (CMI) and xref:logging/log-forwarding.adoc[Log Forwarding].
 | —
 
-| xref:managing-instances/backup-restore-export.adoc#multi-db-instance-restore[*Backup, export, and restore*]
-| • Back up and restore databases individually, or restore the whole instance to a restore point using Database Restore, xref:managing-instances/backup-restore-export.adoc#restore-backup[Drag and drop] or xref:managing-instances/backup-restore-export.adoc#neo4j-admin-upload[`neo4j-admin database upload`] +
-• Per-database backups (ad hoc, hourly, daily) and automatic instance snapshots
+| xref:managing-instances/backup-restore-export.adoc#multi-db-instance-restore[*Backup, export, restore, and upload*]
+| • Back up and restore databases individually using xref:managing-instances/backup-restore-export.adoc#restore-backup[Drag and drop] or xref:managing-instances/backup-restore-export.adoc#neo4j-admin-upload[`neo4j-admin database upload`] +
+• Restore the whole instance to a restore point using xref:managing-instances/backup-restore-export.adoc#multi-db-instance-restore[Restore Instance]
 | —
 
 | *Cloning*
@@ -307,10 +307,10 @@ The following table describes what is supported and unsupported when working wit
 • Aura Console
 | —
 
-| *Querying and dev tools*
+| *Querying and Studio tools*
 | • Standard driver and HTTP query +
 • xref:explore/introduction.adoc[Bloom and Query]: When connecting, select the target database using the connection bar +
-• Explore and other developer tools
 | • MCP +
-• Aura Agent
+• Aura Agent +
+• Document Intelligence
 |===
