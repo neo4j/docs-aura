@@ -117,6 +117,8 @@ Databases within multi-database instances *cannot* be used to create new instanc
 [[restore-snapshot]]
 === Restore
 
+Restore time depends on the size of the instance, the workload, cloud provider and region.
+
 [CAUTION]
 ====
 Restoring from a snapshot overwrites the data in your instance, replacing it with the data contained in the snapshot.
