@@ -263,7 +263,15 @@ To validate that tools and applications that are configured to use the private U
 . After testing the private connection, return to the Aura console and go to *Project settings* > *Private Endpoints*.
 . Select the *settings cog* for the private endpoint configuration in the relevant region.
 . Select *Configure instance routing*.
-. Disable *Allow public traffic* by unselecting the checkbox, then select *Save*.
+. Disable *Allow public traffic* by clearing the checkbox, then select *Save*.
 
-After public access is disabled, an X appears next to *Allow public traffic*. 
+.Disable public traffic by clearing the checkbox
+[.shadow]
+image::aura-networking/disable-public-traffic.png[]
+
+After public access is disabled, an X appears next to *Allow direct access public traffic*. 
 Connections are then forced to use the private endpoint.
+
+.Screenshot showing the X next to "Allow direct access public traffic"
+[.shadow]
+image::aura-networking/private-endpoints-final-view.png[]
