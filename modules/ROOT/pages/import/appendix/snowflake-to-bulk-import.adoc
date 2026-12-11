@@ -1,5 +1,6 @@
 = Export Snowflake data for Aura bulk import
 :description: This page describes how to transform tables from Snowflake into Parquet or CSV format to import into Neo4j Aura using bulk import.
+:page-role: preview
 
 To use the *bulk import* option, your data needs to be stored in a cloud bucket, as described in xref:import/import.adoc[Run the import].
 Further, Aura bulk import can read _CSV_ and _Parquet_ and not all data is stored in this format.

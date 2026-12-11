@@ -11,6 +11,11 @@ In essence, you provide the data in some format to be imported and the Import se
 Import supports relational databases and flat files, i.e. files that contain data in a tabular format where each row represents a record and each column represents a field in that record.
 The most common format for flat files is CSV (comma-separated values), but Import also supports TSV (tab-separated values).
 
+[TIP]
+====
+See the guide on how to unload Snowflake data into a cloud bucket in a format that Import can read in xref:import/appendix/snowflake-to-bulk-import.adoc[Export Snowflake data for Aura bulk import].
+====
+
 == Connecting to remote data sources
 
 When you use the *New data source* button, you are presented with the following options for remote sources:
