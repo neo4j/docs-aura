@@ -6,7 +6,7 @@ You will learn what a knowledge graph is and how to turn unstructured text into 
 
 The tutorial uses Homer's epic poem _The Odyssey_, which lends itself surprisingly well to a knowledge graph.
 Its characters, places, and events are connected in many ways: Odysseus travels between islands, meets gods and monsters, and returns to the people he left behind.
-In effect, the story is a graph that predates Euler's _Seven Bridges of Königsberg_ problem that founded the graph theory, by two thousand years.
+In effect, the story is a graph that predates Euler's _Seven Bridges of Königsberg_ problem that founded graph theory, by two thousand years.
 
 == Prerequisites
 
@@ -16,7 +16,7 @@ If you need to adjust the size of your instance, see xref:managing-instances/ins
 Instances with *multiple user databases* *cannot* be used with Document Intelligence.
 
 * Further, it is recommended that your instance's database is *empty*.
-If it is not, data will be overwritten with the import.
+If it is not, the import overwrites your data.
 
 * You also need unstructured data in a supported format.
 This tutorial uses link:https://commons.wikimedia.org/wiki/File:Homer_Odyssey,_translated_by_Ian_Johnston.pdf[*Homer's Odyssey*] from Wikimedia Commons.
@@ -24,7 +24,8 @@ The file can be downloaded and stored locally, and this setup is used in this tu
 
 == Add a data source
 
-Navigate to *Graph models*, see xref:document-intelligence/visual-tour.adoc[Visual tour] if you need help locating this tab.
+Navigate to *Graph models*.
+If you need help locating it, see xref:document-intelligence/visual-tour.adoc[Visual tour].
 When you use the *Create graph model*, you can connect your instance.
 This is optional, but recommended as Document Intelligence can estimate the size of the imported data and warn you if you need more space.
 
@@ -43,7 +44,7 @@ When you first use it, you can add context to your model in the form of a prompt
 As mentioned, the more you know about your data and what you want to use it for, the better model you can create.
 This is an example prompt for _The Odyssey_:
 
-[source]
+[source,text]
 ----
 Design a graph data model for a knowledge graph built from the text of Homer's Odyssey.
 Analyze the work and propose a schema, not the extracted data itself, suitable for guiding entity and relationship extraction from the full text.
@@ -65,13 +66,14 @@ The AI assistant shows what is going on.
 
 == Refine the model
 
-Once the model is generated, it is recommended to inspect it closely to make sure it covers what you need it to.
+Once the model is generated, inspect it closely to make sure it covers your needs.
 
 [.shadow]
 .The generated model
 image::odyssey-model.jpg[]
 
-For example, _The Odyssey_ consists of 24 separate "books" (similar to chapters), and they are numbered and this can be used for chronology.
+For example, _The Odyssey_ consists of 24 separate and numbered "books" (similar to chapters).
+This can be used for chronology.
 Therefore, it would be beneficial to capture this information in the model.
 Ask the assistant if there is a book property on any node, and if not, to add it.
 
@@ -109,12 +111,12 @@ You can ask the assistant to run the import or use the *Run import* button.
 The import process can take a while.
 For more information on what happens during this process, see xref:document-intelligence/import.adoc[Import].
 
-== Verifying the import
+== Verify the import
 
 Once the import completes, your unstructured data, the PDF of _The Odyssey_, has been turned into a graph that you can query.
 You can use the assistant to ask questions in natural language, or write Cypher queries and use the xref:query/introduction.adoc[Query] tool to execute them against the graph.
 You can ask the assistant which locations Odysseus visited and in what order.
-This question is good if you want to see the benefit with adding the *book* property to the model too.
+This question is good if you want to see the benefit of adding the *book* property to the model too.
 
 [.shadow]
 .Talk to the assistant about the graph
