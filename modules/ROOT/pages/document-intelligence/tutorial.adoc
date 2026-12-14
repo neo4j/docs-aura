@@ -40,8 +40,12 @@ Below the added file, find the *Generate model* button.
 .Generate model
 image::added-data-source.jpg[]
 
-When you first use it, you can add context to your model in the form of a prompt for the tool.
+When you first use the button, you can add context to your model in the form of a prompt for the tool.
+Should you need to regenerate a model, you can update the prompt using the *Settings* button to the left of the *Generate model* button.
+
 As mentioned, the more you know about your data and what you want to use it for, the better model you can create.
+For the purpose of this tutorial, the model should be able to accurately depict the different types of characters in the story, the many different ways they are related, the places that are described, and so on.
+A well-constructed model should be able to answer questions about the storyline, plot, themes, and more.
 This is an example prompt for _The Odyssey_:
 
 [source,text]
@@ -113,25 +117,38 @@ For more information on what happens during this process, see xref:document-inte
 
 == Verify the import
 
-Once the import completes, your unstructured data, the PDF of _The Odyssey_, has been turned into a graph that you can query.
+Once the import completes, your unstructured data, the PDF of _The Odyssey_, has been turned into a *knowledge graph* that you can query.
 You can use the assistant to ask questions in natural language, or write Cypher queries and use the xref:query/introduction.adoc[Query] tool to execute them against the graph.
-You can ask the assistant which locations Odysseus visited and in what order.
+
+Start by asking the assistant which locations Odysseus visited and in what order.
 This question is good if you want to see the benefit of adding the *book* property to the model too.
 
 [.shadow]
 .Talk to the assistant about the graph
 image::results.jpg[]
 
-You can ask the assistant anything you want about the story and see what it says.
-For example, you can ask it to list all of Odysseus' allies and enemies and to show how they are connected to him.
+Another example is to ask the assistant to list all of Odysseus' allies and enemies and to show how they are connected to him.
+
+If you want to compare the AI assistant with querying the imported graph using Cypher, ask the assistant which characters who disguise themselves as other characters and note the response.
+Then navigate to *Query* and execute the following Cypher query:
+
+[source,cypher]
+----
+MATCH (disguise:Character)-[:DISGUISED_AS]->(trueForm:Character)
+RETURN disguise.name AS appearsAs, trueForm.name AS trueIdentity
+----
+
+Then compare to the results the assistant gave you.
+
 You can also ask more complex questions, such as _Where does hospitality (xenia) succeed or fail, and what happens to each host or guest? Compare Phaeacians, Cyclops, Eumaeus, and the suitors._
 
-Note that this type of question is *not* purely factual (i.e. based only on the graph), but based on the assistant's ability to reason about the facts found in the graph, so you may disagree with the answer.
+Note that this type of question is *not* purely factual (i.e. based only on the graph), but based on the AI assistant's ability to reason about the facts found in the graph, so you may not agree with the answer.
 
-The assistant *cannot* write to your graph, so if you notice something that is wrong or missing that you can't fix with Cypher and the Query tool, you can ask the assistant to update the model, but you need to *rerun* the import for the changes to take effect.
+The assistant *cannot* write to your graph, only to the model.
+If you notice something that is wrong or missing that you can't fix with Cypher and the Query tool, you can ask the assistant to update the model, but you need to *rerun* the import for the changes to take effect in the database.
 
 == Conclusion
 
-If you followed all the steps in this tutorial, you have turned the PDF file of Homer's _The Odyssey_, unstructured data, into a queryable graph.
+If you followed all the steps in this tutorial, you have turned the PDF file of Homer's _The Odyssey_, unstructured data, into a queryable knowledge graph.
 The graph contains extracted entities from the story: characters, deities, ships, events, locations etc, connected by different relationship types, and with all the extra information extracted stored as properties on both the nodes and relationships.
 You can use the assistant to ask questions about the story or use Cypher to query the resulting graph.
