@@ -246,10 +246,9 @@ The database name identifies which database to access.
 If no database name is provided, queries run against the default `neo4j` database.
 This applies to drivers, the Query API, and other external sources.
 
-== Supported features
+== Supported tools that require special considerations
 
-The following support multiple databases.
-Some have specific considerations, as described.
+The following support multiple databases and have special considerations, as described.
 
 === Operations
 
@@ -304,7 +303,7 @@ Where available for the Aura tiers Business Critical and Virtual Dedicated Cloud
 * xref:security/customer-managed-keys.adoc[Customer Managed Keys]
 * xref:security/single-sign-on.adoc[Single Sign-On]: Authenticate users accessing the instance.
 
-== Unsupported
+== Unsupported tools
 
 The following are not available with multiple databases today:
 
