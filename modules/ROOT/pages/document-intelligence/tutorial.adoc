@@ -1,0 +1,154 @@
+= Build a knowledge graph from unstructured data
+:description: This tutorial describes how to build a knowledge graph from unstructured data using Neo4j Aura's Document Intelligence.
+
+In this tutorial, you build a knowledge graph from a PDF using Document Intelligence.
+You will learn what a knowledge graph is and how to turn unstructured text into nodes and relationships that you can query directly in Document Intelligence or using Cypher with the *Query* tool.
+
+The tutorial uses Homer's epic poem _The Odyssey_, which lends itself surprisingly well to a knowledge graph.
+Its characters, places, and events are connected in many ways: Odysseus travels between islands, meets gods and monsters, and returns to the people he left behind.
+In effect, the story is a graph that predates Euler's _Seven Bridges of Königsberg_ problem that founded graph theory, by two thousand years.
+
+== Prerequisites
+
+* You need to have an Aura instance with sufficient space available for the import.
+*All* tiers *except* for Virtual Dedicated Cloud are supported.
+If you need to adjust the size of your instance, see xref:managing-instances/instance-actions.adoc#_resize_an_instance[Resize an instance].
+Instances with *multiple user databases* *cannot* be used with Document Intelligence.
+
+* Further, it is recommended that your instance's database is *empty*.
+If it is not, the import overwrites your data.
+
+* You also need unstructured data in a supported format.
+This tutorial uses link:https://commons.wikimedia.org/wiki/File:Homer_Odyssey,_translated_by_Ian_Johnston.pdf[*Homer's Odyssey*] from Wikimedia Commons.
+The file can be downloaded and stored locally, and this setup is used in this tutorial.
+
+== Add a data source
+
+Navigate to *Graph models*.
+If you need help locating it, see xref:document-intelligence/visual-tour.adoc[Visual tour].
+When you use the *Create graph model* button, you can connect to an instance, if you are not already connected.
+This is optional, but recommended as Document Intelligence can estimate the size of the imported data and warn you if you need more space.
+
+Once in the Graph models tab, you can drag and drop your file or use the *Add data source* button.
+Select *Local files* and add the file you are going to use.
+
+== Generate a model
+
+Below the added file, find the *Generate model* button.
+
+[.shadow]
+.Generate model
+image::added-data-source.jpg[]
+
+When you first use the button, you can add context to your model in the form of a prompt for the tool.
+Should you need to regenerate a model, you can update the prompt using the *Settings* button to the left of the *Generate model* button.
+
+As mentioned, the more you know about your data and what you want to use it for, the better model you can create.
+For the purpose of this tutorial, the model should be able to accurately depict the different types of characters in the story, the many different ways they are related, the places that are described, and so on.
+A well-formed model should be able to answer questions about the storyline, plot, themes, and more.
+This is an example prompt for _The Odyssey_:
+
+[source,text]
+----
+Design a graph data model for a knowledge graph built from the text of Homer's Odyssey.
+Analyze the work and propose a schema, not the extracted data itself, suitable for guiding entity and relationship extraction from the full text.
+Return:
+Node labels (8–12 max) covering the entity types that actually recur in the text,  e.g., Character, Deity, Location, Creature, Faction, Object, Ship, Event.
+For each, list 2–4 key properties (e.g., Character: name, epithet, role, homeland).
+Relationship types (10–15 max) covering how entities connect, e.g., PARENT_OF, MARRIED_TO, TRAVELS_TO, FIGHTS, AIDS, HINDERS, OWNS, MEMBER_OF, LOCATED_IN, DISGUISED_AS, RULES.
+For each, specify the allowed source and target node labels (e.g., AIDS: Deity → Character).
+Entity resolution notes: characters and gods are referred to by many epithets and patronymics (e.g., "the son of Laertes," "grey-eyed Athena").
+List the major recurring entities and their known aliases so mentions can be resolved to one canonical node.
+A short rationale for why this schema fits an epic narrative (as opposed to a generic "person/place/thing" model):
+what it needs to capture that a flat, generic schema would miss (e.g., disguise vs. true identity, divine intervention, journey sequencing across books).
+Keep the schema tight enough to extract cleanly and consistently across all 24 books, not just Book 1.
+----
+
+Confirm that you have added everything you want with *Save & generate model*.
+This operation takes a moment.
+The AI assistant shows its progress.
+
+== Refine the model
+
+Once the model is generated, inspect it closely to make sure it covers your needs.
+
+[.shadow]
+.The generated model
+image::odyssey-model.jpg[]
+
+For example, _The Odyssey_ consists of 24 separate and numbered "books" (similar to chapters).
+This can be used for chronology.
+Therefore, it would be beneficial to capture this information in the model.
+Ask the assistant if there is a book property on any node, and if not, to add it.
+
+The story is sometimes told by the author, sometimes by Odysseus, and yet other times by someone else.
+This is a fact that can be used if two accounts of an event conflict, for example.
+Ask the assistant if there is a narrator property on any node, and if not, to add it to at least the *Event* node.
+
+You can keep refining the model until you are satisfied.
+
+== Generate a graph preview (optional)
+
+To further ensure that you have a sound model for your use case and for your data, you can run a preview of the graph.
+Document Intelligence takes a sample of the data and turns it into a real graph.
+This allows you to see that things are connected the way they should.
+
+[.shadow]
+.Preview the graph
+image::preview-odysseus.jpg[]
+
+[NOTE]
+====
+Nothing is written to your database at this point.
+Generating a preview does *not* import any data.
+====
+
+The preview shows only a sample and the full import will result in a much richer graph.
+This means that if a relationship, such as `AIDS` between two character nodes, such as Telemachus and Eumaeus, is missing in the preview, it may still be extracted during the import process.
+The preview is not meant for this level of detail, but to give you an overview of how different node labels are connected by different relationship types.
+
+
+== Run the import
+
+When you have verified that you have the node labels, relationship types, and property keys that you need, it is time to run the import.
+You can ask the assistant to run the import or use the *Run import* button.
+The import process can take a while.
+For more information on what happens during this process, see xref:document-intelligence/import.adoc[Import].
+
+== Verify the import
+
+Once the import completes, your unstructured data, the PDF of _The Odyssey_, has been turned into a *knowledge graph* that you can query.
+You can use the assistant to ask questions in natural language, or write Cypher queries and use the xref:query/introduction.adoc[Query] tool to execute them against the graph.
+
+Start by asking the assistant which locations Odysseus visited and in what order.
+This question is good if you want to see the benefit of adding the *book* property to the model too.
+
+[.shadow]
+.Talk to the assistant about the graph
+image::results.jpg[]
+
+Another example is to ask the assistant to list all of Odysseus' allies and enemies and to show how they are connected to him.
+
+If you want to compare the AI assistant with querying the imported graph using Cypher, ask the assistant which characters who disguise themselves as other characters and note the response.
+Then navigate to *Query* and execute the following Cypher query:
+
+[source,cypher]
+----
+MATCH (disguise:Character)-[:DISGUISED_AS]->(trueForm:Character)
+RETURN disguise.name AS appearsAs, trueForm.name AS trueIdentity
+----
+
+Then compare to the results the assistant gave you.
+
+You can also ask more complex questions, such as _Where does hospitality (xenia) succeed or fail, and what happens to each host or guest? Compare Phaeacians, Cyclops, Eumaeus, and the suitors._
+
+Note that this type of question is *not* purely factual (i.e. based only on the graph), but based on the AI assistant's ability to reason about the facts found in the graph, so you may not agree with the answer.
+
+The assistant *cannot* write to your graph, only to the model.
+If you notice something that is wrong or missing that you can't fix with Cypher and the Query tool, you can ask the assistant to update the model, but you need to *rerun* the import for the changes to take effect in the database.
+
+== Conclusion
+
+If you followed all the steps in this tutorial, you have turned the PDF file of Homer's _The Odyssey_, unstructured data, into a queryable knowledge graph.
+The graph contains extracted entities from the story: characters, deities, ships, events, locations etc, connected by different relationship types, and with all the extra information extracted stored as properties on both the nodes and relationships.
+You can use the assistant to ask questions about the story or use Cypher to query the resulting graph.
