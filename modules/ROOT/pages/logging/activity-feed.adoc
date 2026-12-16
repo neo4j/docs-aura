@@ -241,6 +241,11 @@ a| `action_id`
 | Instance Actions
 | An internal resume operation
 
+| INSTANCE_TIER_UPDATE
+| 0012
+| Instance Actions
+| An instance's tier has been changed
+
 | DATA_INSTANCE_SNAPSHOT_CREATE_ON_DEMAND
 | 0101
 | Data Management
@@ -270,6 +275,11 @@ a| `action_id`
 | 0106
 | Data Management
 | A database backup has been downloaded
+
+| DATA_DATABASE_BACKUP_IMPORT
+| 0107
+| Data Management
+| A dump import upload URL has been generated
 
 | INVITE_CREATE
 | 0201
