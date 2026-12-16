@@ -1,0 +1,77 @@
+= Multiple databases availability
+
+Instances with multiple databases support many of the same features as instances with a single database. 
+This page explains how those features work with multiple databases, which apply at the instance level, and which are currently unsupported.
+
+== Instance-level features and operations
+
+The following operations and features apply at the instance level.
+
+* Resize, pause, and resume an instance.
+* Role-based access control (RBAC) applies at the instance level.
+
+=== Security
+
+The following security features are supported and configured at the instance level:
+
+* xref:/security/ip-filtering.adoc[IP filtering]
+* xref:security/secure-connections.adoc#_private_endpoints[Private endpoints]
+* xref:security/customer-managed-keys.adoc[Customer Managed Keys] (AuraDB Virtual Dedicated Cloud only)
+* xref:security/single-sign-on.adoc[Single Sign-On]
+
+== Supported features with usage notes
+
+Most Aura features support multiple databases. 
+The following highlights selected features.
+Some have specific usage notes, as described below.
+
+* Create, delete, and name individual databases.
+* Select the instance and target database when running an import. See xref:import.adoc#run-import[Run import].
+* Filter xref:logging/query-log-analyzer.adoc[query logs] by database.
+* xref:logging/log-forwarding.adoc[Log Forwarding] is supported.
+* xref:metrics/metrics-integration/introduction.adoc[Metrics Integration] is supported.
+* When connecting, select the target database using the connection bar. 
+See xref:explore/introduction.adoc[Bloom and Query].
+* Query databases using Neo4j drivers or the Query API.
+* link:https://neo4j.com/docs/aura/platform/api/specification/?urls.primaryName=Aura%20v2beta1[Aura API] is supported.
+See xref:managing-instances/multiple-databases.adoc#_api_requirements[API requirements].
+
+=== Connecting to an instance with multiple databases
+
+* Connect using the standard instance connection in the Aura console. 
+* When connecting via the API specify the target database. See xref:managing-instances/multiple-databases/#_api_requirements[API requirements]
+
+=== Backup, export, restore and upload 
+
+Either back up and restore databases individually or restore the whole instance.
+
+* To back up and restore databases individually use xref:managing-instances/backup-restore-export.adoc#restore-backup[Drag and drop] or xref:managing-instances/backup-restore-export.adoc#neo4j-admin-upload[`neo4j-admin database upload`].
+* To restore the whole instance to a restore point use xref:managing-instances/backup-restore-export.adoc#multi-db-instance-restore[Restore Instance].
+
+=== Metrics 
+
+Resource and instance metrics are available at the instance level because the databases share these resources.
+
+Database-level metrics are available in the *Metrics > Databases page* where you can switch between databases using the xref:metrics/view-metrics.adoc#multi-db-instances[Database dropdown].
+
+== Unsupported features
+
+The following are not available with multiple databases today
+
+* Changing the default database. See xref:managing-instances/multiple-databases.adoc#_user_and_system_databases[User and system databases]
+
+* Vector optimization
+* CDC
+* Secondaries
+* Database and instance cloning
+* Custom endpoints
+* MCP
+* Aura Agent
+* Document Intelligence
+* Database cloning and instance cloning
+
+=== Tool authentication (seamless)
+
+Seamless authentication is not supported with multiple databases. 
+Connect using your connection URI and password each time.
+
