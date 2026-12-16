@@ -75,33 +75,66 @@ See xref:graph-analytics/index.adoc#aura-gds-plugin[Graph Analytics plugin] for 
 The status of an instance is shown on the instance card and is also available through the API.
 The following statuses are possible:
 
+:check-mark: icon:check[]
+.Roles and organization capabilities
+[opts="header",cols="3,1,1,1"]
+
+:check-mark: icon:check[]
+:cross-mark: icon:times[]
 .Instance status
-[opts=header,cols="1,1"]
+[opts="header",cols="2,3,1"]
 |===
 | Status
 | Description
+| Queryable footnote:[This indicates whether you can connect to, query, or run other operations against the database(s) in the instance while in indicated status.]
 
 | Running
 | The instance is online and ready to accept connections and Cypher queries.
+| {check-mark}
 
-| Updating
-| A change to the instance's configuration is in progress, such as a secondary count change.
+| Pausing
+| The instance is about to be paused.
+| {cross-mark}
 
-| Resizing
-| A change to memory or storage is in progress.
+| Paused
+| The instance is stopped but not deleted and all data is retained. Cost is reduced.
+| {cross-mark}
 
-| Overwriting
-| The instance's data is being replaced, for example by a clone to an existing instance.
-The instance is *not* available during this process, but returns to *Running* when the load completes.
+| Resuming
+| The instance is starting after having been paused.
+| {cross-mark}
 
 | Loading data
 | Data is being loaded into the instance, for example when a clone destination is populated, or restore from file.
+| {cross-mark}
 
 | Loading failed
 | The last data load did not succeed. The instance is running normally.
+| {check-mark}
+
+| Restoring
+| Data is being restored into the instance from a snapshot or a backup.
+| {cross-mark}
+
+| Overwriting
+| The instance's data is being replaced, for example by a clone to an existing instance.
+| {cross-mark}
+
+| Resizing
+| A change to the instance's memory or storage is in progress.
+| {cross-mark}
+
+| Updating
+| A change to the instance's configuration is in progress, such as a secondary count change.
+| {cross-mark}
 
 | Upgrading
 | A tier upgrade is in progress, for example from Professional to Business Critical.
+| {cross-mark}
+
+| Suspended
+| The instance is running a deprecated version of Neo4j or its account has outstanding charges.
+| {cross-mark}
 |===
 
 == Snapshots
