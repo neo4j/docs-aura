@@ -246,16 +246,9 @@ The database name identifies which database to access.
 If no database name is provided, queries run against the default `neo4j` database.
 This applies to drivers, the Query API, and other external sources.
 
-== Backup, export, restore, upload 
-
-Either back up and restore databases individually or restore the whole instance.
-
-* To back up and restore databases individually use xref:managing-instances/backup-restore-export.adoc#restore-backup[Drag and drop] or xref:managing-instances/backup-restore-export.adoc#neo4j-admin-upload[`neo4j-admin database upload`].
-* To restore the whole instance to a restore point use xref:managing-instances/backup-restore-export.adoc#multi-db-instance-restore[Restore Instance].
-
 == Unsuported features
 
-Many of the features compatible with single-database instances are also compatible with instances with multiple databases. However, the following are not compatible with multiple databases.
+The following are not compatible with multiple databases.
 
 * Changing the default database. 
 * Vector optimization
@@ -268,3 +261,21 @@ Many of the features compatible with single-database instances are also compatib
 * Document Intelligence
 * Database cloning and instance cloning
 * Tool authentication (seamless connection)
+
+== Usage considerations 
+
+There are some things to consider when working with multiple databases:
+
+* xref:explore/introduction.adoc[Bloom and Query]: When connecting, select the target database using the connection bar.
+* xref:metrics/view-metrics.adoc#multi-db-instances[Metrics] and xref:logging/query-log-analyzer.adoc[Logs]: Switch between databases using the Database dropdown in Metrics and see Database specific Query logs. Includes xref:metrics/metrics-integration/introduction.adoc[Metrics Integration] and xref:logging/log-forwarding.adoc[Log Forwarding].
+* link:https://neo4j.com/docs/aura/platform/api/specification/?urls.primaryName=Aura%20v2beta1[Aura API]: See xref:managing-instances/multiple-databases.adoc#_api_requirements[API requirements]
+* xref:import/import.adoc#run-import[Import]: Select the instance and the target database when running an import.
+* xref:security/index.adoc[Security & Networking]: xref:/security/ip-filtering.adoc[IP filtering], xref:security/secure-connections.adoc#_private_endpoints[Private endpoints] and xref:security/customer-managed-keys.adoc[Customer Managed Keys] (where available for the Aura tier)
+* xref:security/single-sign-on.adoc[Single Sign-On]: Authenticate users accessing the instance.
+
+=== Backup, export, restore, upload 
+
+Either back up and restore databases individually or restore the whole instance.
+
+* To back up and restore databases individually use xref:managing-instances/backup-restore-export.adoc#restore-backup[Drag and drop] or xref:managing-instances/backup-restore-export.adoc#neo4j-admin-upload[`neo4j-admin database upload`].
+* To restore the whole instance to a restore point use xref:managing-instances/backup-restore-export.adoc#multi-db-instance-restore[Restore Instance].
