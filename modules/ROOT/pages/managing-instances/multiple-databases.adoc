@@ -272,10 +272,4 @@ There are some things to consider when working with multiple databases:
 * xref:import/import.adoc#run-import[Import]: Select the instance and the target database when running an import.
 * xref:security/index.adoc[Security & Networking]: xref:/security/ip-filtering.adoc[IP filtering], xref:security/secure-connections.adoc#_private_endpoints[Private endpoints] and xref:security/customer-managed-keys.adoc[Customer Managed Keys] (where available for the Aura tier)
 * xref:security/single-sign-on.adoc[Single Sign-On]: Authenticate users accessing the instance.
-
-=== Backup, export, restore, upload 
-
-Either back up and restore databases individually or restore the whole instance.
-
-* To back up and restore databases individually use xref:managing-instances/backup-restore-export.adoc#restore-backup[Drag and drop] or xref:managing-instances/backup-restore-export.adoc#neo4j-admin-upload[`neo4j-admin database upload`].
-* To restore the whole instance to a restore point use xref:managing-instances/backup-restore-export.adoc#multi-db-instance-restore[Restore Instance].
+* xref:/managing-instances/backup-restore-export.adoc#multi-db-instance-restore[Multiple database instance restore]: Instead of using a snapshop (which is not applicable to instances with multiple user databases), you can create a restore point to restore the whole instance to.
