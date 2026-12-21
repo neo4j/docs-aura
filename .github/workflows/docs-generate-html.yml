@@ -54,5 +54,6 @@ jobs:
               "repo": "${{ github.event.repository.name }}",
               "run_id": "${{ github.run_id }}",
               "publish_env": "${{ inputs.publish-env }}",
-              "versionless": "true"
+              "versionless": "true",
+              "args": "--exclude 'platform/api/specification/*'" 
             }
